@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="lamp left"></span><span class="lamp right"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="scene-name">Lantern Harbor at Dusk</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-label="Game status">
+      <div class="stat big" id="remain-stat"><span class="stat-label">Differences left</span><strong id="remain-count">8</strong></div>
+      <div class="stat"><span class="stat-label">Found</span><strong id="found-count">0 / 8</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="timer">3:00</strong></div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="stat-label">Streak</span><strong id="streak">×1</strong></div>
+    </div>
+    <nav class="hud-buttons" aria-label="Game controls">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-zoom" type="button" aria-pressed="false">Magnifier</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-levels" type="button">Scenes</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </nav>
+  </header>
+
+  <div id="progress-row">
+    <div id="pips" aria-label="Differences found progress"></div>
+    <div id="timebar-wrap" aria-hidden="true"><div id="timebar"></div></div>
+    <p id="message" role="status">Find every difference between the two pictures. Click either picture!</p>
+  </div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">study this one</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-left" width="560" height="440"></canvas>
+        <canvas class="overlay" id="overlay-left" width="560" height="440"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag alt">Twin</span><span class="panel-sub">…almost identical</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-right" width="560" height="440"></canvas>
+        <canvas class="overlay" id="overlay-right" width="560" height="440"></canvas>
+      </div>
+    </figure>
+    <canvas id="confetti" width="1280" height="720" aria-hidden="true"></canvas>
+    <div id="lens" hidden><canvas id="lens-canvas" width="180" height="180"></canvas></div>
+  </main>
+
+  <footer id="helpbar">
+    <span><b>Mouse</b> click a difference on either picture</span>
+    <span><b>Arrows / WASD</b> move the ring</span>
+    <span><b>Enter</b> confirm</span>
+    <span><b>Tab</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>Z</b> magnifier</span>
+    <span><b>P</b> pause</span>
+    <span class="penalty">Wrong click: −5 seconds</span>
+  </footer>
+
+  <div id="overlay-screen" hidden>
+    <div class="card" id="overlay-card"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
